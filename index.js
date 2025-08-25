@@ -11,7 +11,13 @@ app.use(express.json());
 app.use(cors());
 
 // Database Connection With MongoDB
-mongoose.connect("mongodb+srv://sakethsenapathi7799:QwErTyUiOp1234@cluster0.a4neo0g.mongodb.net/backend?retryWrites=true&w=majority&appName=quickbuy");
+mongoose.connect(process.env.MONGO_URL, {
+  ssl: true,
+  tls: true,
+  tlsAllowInvalidCertificates: false,
+  useNewUrlParser: true,
+  useUnifiedTopology: true
+});
 
 
 
